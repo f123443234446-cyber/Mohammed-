@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090912">
+  <meta name="description" content="GHAZWAN HUB — منصة اللاعبين للألعاب والأدوات والمجتمع">
+  <title>GHAZWAN HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand side-brand" href="#"><span class="brand-mark">G</span><span>GHAZWAN<span class="purple"> HUB</span></span></a>
+      <div class="side-label" data-i18n="menu">القائمة</div>
+      <nav>
+        <button class="nav-link active" data-page="home"><b>⌂</b><span data-i18n="home">الرئيسية</span></button>
+        <button class="nav-link" data-page="games"><b>▦</b><span data-i18n="games">الألعاب</span></button>
+        <button class="nav-link" data-page="news"><b>◉</b><span data-i18n="news">الأخبار</span></button>
+        <button class="nav-link" data-page="tools"><b>⌘</b><span data-i18n="tools">الأدوات</span></button>
+        <button class="nav-link" data-page="community"><b>◎</b><span data-i18n="community">المجتمع</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar" id="side-avatar">G</div><div><strong id="side-email">زائر</strong><small data-i18n="playerAccount">زائر المنصة</small></div></div>
+      </div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+        <div><span class="eyebrow">GHAZWAN HUB</span><strong id="page-title" data-i18n="home">الرئيسية</strong></div>
+        <div class="top-actions"><span class="online-pill"><i></i><span data-i18n="online">متصل</span></span><button class="lang-btn" id="app-lang">EN</button><div class="avatar" id="top-avatar">G</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-content"><span class="eyebrow">YOUR GAMING SPACE</span><h1><span data-i18n="heroTitle">مرحباً بك في</span><br><em>GHAZWAN HUB</em></h1><p data-i18n="heroText">منصة تجمع عالم الألعاب والأدوات والمجتمع في مكان واحد.</p><button class="primary-btn" data-goto="games" data-i18n="exploreGames">استكشف الألعاب <span>↗</span></button></div>
+          <div class="hero-art"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-logo">G</div><span class="float-tag tag-one">PLAY</span><span class="float-tag tag-two">CREATE</span><span class="float-tag tag-three">CONNECT</span></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow" data-i18n="quickAccess">وصول سريع</span><h2 data-i18n="exploreHub">اكتشف المنصة</h2></div></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-goto="games"><span class="feature-icon">▦</span><strong data-i18n="games">الألعاب</strong><small data-i18n="gamesCard">اكتشف ألعابك المفضلة</small><b>↗</b></button>
+          <button class="feature-card" data-goto="news"><span class="feature-icon">◉</span><strong data-i18n="news">الأخبار</strong><small data-i18n="newsCard">آخر أخبار وتحديثات الألعاب</small><b>↗</b></button>
+          <button class="feature-card" data-goto="tools"><span class="feature-icon">⌘</span><strong data-i18n="tools">الأدوات</strong><small data-i18n="toolsCard">أدوات مفيدة لصناع المحتوى</small><b>↗</b></button>
+          <button class="feature-card" data-goto="community"><span class="feature-icon">◎</span><strong data-i18n="community">المجتمع</strong><small data-i18n="communityCard">مساحة للاعبين</small><b>↗</b></button>
+        </div>
+        <div class="notice"><span>✦</span><div><strong data-i18n="prototypeTitle">نسخة البداية</strong><p data-i18n="prototypeText">هذه نسخة تأسيسية للواجهة. سيتم تفعيل الأخبار والمجتمع ولوحة الإدارة بعد ربط قاعدة البيانات.</p></div></div>
+      </section>
+
+      <section class="page" id="page-games">
+        <div class="page-intro"><span class="eyebrow" data-i18n="discover">DISCOVER</span><h1 data-i18n="games">الألعاب</h1><p data-i18n="gamesIntro">تصفح روابط الألعاب واكتشف تجارب جديدة.</p></div>
+        <div class="toolbar"><input id="game-search" type="search" data-placeholder="searchGames" placeholder="ابحث عن لعبة..."><select id="game-filter"><option value="all" data-i18n="allGames">كل الألعاب</option><option value="roblox">Roblox</option></select></div>
+        <div id="games-grid" class="games-grid"></div>
+      </section>
+
+      <section class="page" id="page-news">
+        <div class="page-intro"><span class="eyebrow">UPDATES</span><h1 data-i18n="news">الأخبار</h1><p data-i18n="newsIntro">تابع المستجدات والتحديثات.</p></div>
+        <div class="empty-state"><div>◉</div><h2 data-i18n="newsSoon">الأخبار قريباً</h2><p data-i18n="newsEmpty">ستظهر الأخبار هنا عند ربط لوحة الإدارة.</p></div>
+      </section>
+
+      <section class="page" id="page-tools">
+        <div class="page-intro"><span class="eyebrow">CREATOR TOOLS</span><h1 data-i18n="tools">الأدوات</h1><p data-i18n="toolsIntro">أدوات بسيطة تساعدك في صناعة المحتوى.</p></div>
+        <div class="tool-grid">
+          <article class="tool-card"><span class="feature-icon">✧</span><h2 data-i18n="nameGenerator">مولّد الأسماء</h2><p data-i18n="nameDesc">اكتب اسماً واحصل على أشكال مزخرفة.</p><div class="inline-form"><input id="name-input" placeholder="GHAZWAN"><button class="primary-btn" id="generate-name" data-i18n="generate">إنشاء</button></div><div id="name-results" class="results"></div></article>
+          <article class="tool-card"><span class="feature-icon">▧</span><h2 data-i18n="imageInfo">معلومات الصورة</h2><p data-i18n="imageDesc">اعرف أبعاد الصورة وحجمها.</p><label class="upload-btn" for="image-input" data-i18n="chooseImage">اختر صورة</label><input class="visually-hidden" id="image-input" type="file" accept="image/*"><p id="image-result" class="result-note"></p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-community">
+        <div class="page-intro"><span class="eyebrow">PLAYER COMMUNITY</span><h1 data-i18n="community">المجتمع</h1><p data-i18n="communityIntro">مكان يجمع اللاعبين باحترام.</p></div>
+        <div class="empty-state"><div>◎</div><h2 data-i18n="communitySoon">المجتمع قيد التجهيز</h2><p data-i18n="communityEmpty">سيتم تفعيل المنشورات بعد إعداد قاعدة البيانات والإشراف.</p></div>
+      </section>
+      <footer class="app-footer">GHAZWAN HUB <span>•</span> <span data-i18n="footer">صُنع بشغف للاعبين</span></footer>
+    </section>
+  </div>
+</body>
+</html>
