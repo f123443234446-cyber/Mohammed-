@@ -79,3 +79,101 @@
   </div>
 </body>
 </html>
+<section id="admin" dir="rtl" style="max-width:600px;margin:30px auto;padding:20px;background:#111827;color:white;border-radius:15px;font-family:Arial">
+  <h2>لوحة المديرين</h2>
+
+  <div id="adminLogin">
+    <p>أدخل رمز المدير للدخول:</p>
+    <input id="adminPassword" type="password" placeholder="رمز الدخول"
+      style="width:100%;padding:12px;box-sizing:border-box;border-radius:8px">
+    <button onclick="loginAdmin()" style="margin-top:10px;padding:10px 20px">دخول</button>
+    <p id="loginMessage"></p>
+  </div>
+
+  <div id="adminPanel" hidden>
+    <h3>إدارة الأخبار</h3>
+    <input id="newsTitle" placeholder="عنوان الخبر"
+      style="width:100%;padding:12px;box-sizing:border-box;margin-bottom:10px">
+    <textarea id="newsContent" placeholder="اكتب تفاصيل الخبر"
+      style="width:100%;padding:12px;box-sizing:border-box"></textarea>
+    <button onclick="addNews()" style="margin-top:10px;padding:10px">نشر الخبر</button>
+    <h3>الأخبار المنشورة</h3>
+    <div id="newsList"></div>
+  </div>
+</section>
+
+<script>
+const ADMIN_CODE = "غيّر-هذا-الرمز";
+
+function loginAdmin() {
+  const password = document.getElementById("adminPassword").value;
+  if (password === ADMIN_CODE) {
+    document.getElementById("adminLogin").hidden = true;
+    document.getElementById("adminPanel").hidden = false;
+    showNews();
+  } else {
+    document.getElementById("loginMessage").textContent = "رمز الدخول غير صحيح";
+  }
+}
+
+function getNews() {
+  return JSON.parse(localStorage.getItem("siteNews") || "[]");
+}
+
+function addNews() {
+  const title = document.getElementById("newsTitle").value.trim();
+  const content = document.getElementById("newsContent").value.trim();
+  if (!title || !content) return alert("اكتب العنوان والتفاصيل");
+
+  const news = getNews();
+  news.unshift({ title, content });
+  localStorage.setItem("siteNews", JSON.stringify(news));
+
+  document.getElementById("newsTitle").value = "";
+  document.getElementById("newsContent").value = "";
+  showNews();
+}
+
+function showNews() {
+  const list = document.getElementById("newsList");
+  list.replaceChildren();
+
+  getNews().forEach((item, index) => {
+    const card = document.createElement("div");
+    card.style.cssText = "background:#1f2937;padding:12px;margin:10px 0;border-radius:8px";
+
+    const title = document.createElement("h4");
+    title.textContent = item.title;
+
+    const content = document.createElement("p");
+    content.textContent = item.content;
+
+    const edit = document.createElement("button");
+    edit.textContent = "تعديل";
+    edit.onclick = () => {
+      const newTitle = prompt("تعديل العنوان", item.title);
+      if (newTitle === null) return;
+      const newContent = prompt("تعديل التفاصيل", item.content);
+      if (newContent === null) return;
+      const news = getNews();
+      news[index] = { title: newTitle, content: newContent };
+      localStorage.setItem("siteNews", JSON.stringify(news));
+      showNews();
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "حذف";
+    remove.style.marginRight = "8px";
+    remove.onclick = () => {
+      if (!confirm("هل تريد حذف الخبر؟")) return;
+      const news = getNews();
+      news.splice(index, 1);
+      localStorage.setItem("siteNews", JSON.stringify(news));
+      showNews();
+    };
+
+    card.append(title, content, edit, remove);
+    list.append(card);
+  });
+}
+</script>
